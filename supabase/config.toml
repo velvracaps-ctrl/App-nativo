@@ -1,0 +1,183 @@
+project_id = "bkrhvaeifjofsetacoan"
+
+[functions.backtest-predictions]
+verify_jwt = false
+
+[functions.generate-predictions]
+verify_jwt = false
+
+[functions.create-checkout]
+verify_jwt = true
+
+[functions.check-subscription]
+verify_jwt = true
+
+[functions.customer-portal]
+verify_jwt = true
+
+[functions.seed-predictions]
+verify_jwt = false
+
+[functions.generate-logo]
+verify_jwt = false
+
+[functions.fetch-matches]
+verify_jwt = false
+
+[functions.auto-analyze-matches]
+verify_jwt = false
+
+[functions.orchestrator]
+verify_jwt = false
+
+[functions.match-chat]
+verify_jwt = false
+
+[functions.validate-predictions]
+verify_jwt = false
+
+[functions.get-revenue-metrics]
+verify_jwt = true
+
+[functions.run-worldcup-agents]
+verify_jwt = false
+
+[functions.run-worldcup-consensus]
+verify_jwt = false
+
+[functions.run-worldcup-live-analysis]
+verify_jwt = false
+
+[functions.run-worldcup-validation]
+verify_jwt = false
+
+[functions.run-worldcup-user-profile]
+verify_jwt = false
+
+[functions.run-worldcup-momentum]
+verify_jwt = false
+
+[functions.run-worldcup-alerts]
+verify_jwt = false
+
+[functions.run-worldcup-performance]
+verify_jwt = false
+
+[functions.validate-community-posts]
+verify_jwt = false
+
+[functions.ai-assistant]
+verify_jwt = true
+
+[functions.master-sync]
+verify_jwt = false
+
+[functions.validate-live-predictions]
+verify_jwt = false
+
+[functions.fetch-match-statistics]
+verify_jwt = false
+
+[functions.consolidate-finished-matches]
+verify_jwt = false
+
+[functions.fetch-news]
+verify_jwt = false
+
+[functions.monitor-resources]
+verify_jwt = false
+
+[functions.analyze-worldcup-matches]
+verify_jwt = false
+
+[functions.send-push-notification]
+verify_jwt = true
+
+[functions.agent-ensemble]
+verify_jwt = false
+
+[functions.agent-drift-detector]
+verify_jwt = false
+
+[functions.agent-recalibrate]
+verify_jwt = false
+
+# CRON Jobs - Atualizações automáticas frequentes
+[[edge_runtime.cron.jobs]]
+name = "master-sync-frequent"
+function_name = "master-sync"
+schedule = "0 */6 * * *"
+
+[[edge_runtime.cron.jobs]]
+name = "fetch-matches-live"
+function_name = "fetch-matches"
+schedule = "* * * * *"
+
+[[edge_runtime.cron.jobs]]
+name = "orchestrator-backup"
+function_name = "orchestrator"
+schedule = "0 */12 * * *"
+
+[[edge_runtime.cron.jobs]]
+name = "validate-predictions-hourly"
+function_name = "validate-predictions"
+schedule = "0 * * * *"
+
+[[edge_runtime.cron.jobs]]
+name = "fetch-statistics-daily"
+function_name = "fetch-match-statistics"
+schedule = "0 */6 * * *"
+
+[[edge_runtime.cron.jobs]]
+name = "fetch-news-periodic"
+function_name = "fetch-news"
+schedule = "*/30 * * * *"
+
+[[edge_runtime.cron.jobs]]
+name = "monitor-resources-check"
+function_name = "monitor-resources"
+schedule = "*/10 * * * *"
+
+# World Cup 2026 - Análise automática diária
+[[edge_runtime.cron.jobs]]
+name = "worldcup-analyze-daily"
+function_name = "analyze-worldcup-matches"
+schedule = "0 6 * * *"
+
+# Oracle System v3.0 — agentes IA
+[[edge_runtime.cron.jobs]]
+name = "oracle-drift-detector"
+function_name = "agent-drift-detector"
+schedule = "0 */4 * * *"
+
+[[edge_runtime.cron.jobs]]
+name = "oracle-ensemble"
+function_name = "agent-ensemble"
+schedule = "15 */2 * * *"
+
+[functions.telegram-auto-broadcast]
+verify_jwt = false
+
+[functions.telegram-webhook]
+verify_jwt = false
+
+# Telegram: palpites do dia às 09:00 BRT (12:00 UTC)
+[[edge_runtime.cron.jobs]]
+name = "telegram-daily-picks"
+function_name = "telegram-auto-broadcast"
+schedule = "0 12 * * *"
+request = "{\"mode\":\"daily\"}"
+
+# Telegram: alertas ao vivo a cada 5 min
+[[edge_runtime.cron.jobs]]
+name = "telegram-live-alerts"
+function_name = "telegram-auto-broadcast"
+schedule = "*/5 * * * *"
+request = "{\"mode\":\"live\"}"
+
+# Telegram: resultados validados a cada 15 min
+[[edge_runtime.cron.jobs]]
+name = "telegram-results"
+function_name = "telegram-auto-broadcast"
+schedule = "*/15 * * * *"
+request = "{\"mode\":\"results\"}"

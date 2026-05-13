@@ -1,0 +1,88 @@
+name: Publish OTA (Capgo)
+
+# Dispara automaticamente quando uma release é publicada no GitHub,
+# ou manualmente via "Run workflow" na aba Actions.
+#
+# Pré-requisito: configurar o secret CAPGO_TOKEN em
+#   Settings → Secrets and variables → Actions → New repository secret
+#   (gere o token em https://capgo.app/dashboard/apikeys)
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Canal Capgo (production, beta, ...)"
+        required: false
+        default: "production"
+      bump:
+        description: "Bump automático de APP_VERSION"
+        required: false
+        default: "true"
+
+concurrency:
+  group: publish-ota
+  cancel-in-progress: false
+
+jobs:
+  publish-ota:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Configure Capgo CLI auth
+        env:
+          CAPGO_TOKEN: ${{ secrets.CAPGO_TOKEN }}
+        run: |
+          if [ -z "$CAPGO_TOKEN" ]; then
+            echo "❌ Secret CAPGO_TOKEN não configurado no repositório."
+            exit 1
+          fi
+          npx -y @capgo/cli@latest login "$CAPGO_TOKEN" --local
+
+      - name: Run publish-all.sh
+        env:
+          CHANNEL: ${{ github.event.inputs.channel || 'production' }}
+          BUMP: ${{ github.event.inputs.bump || 'true' }}
+        run: |
+          chmod +x scripts/publish-all.sh
+          ARGS=("--channel" "$CHANNEL")
+          if [ "$BUMP" != "true" ]; then
+            ARGS+=("--no-bump")
+          fi
+          ./scripts/publish-all.sh "${ARGS[@]}"
+
+      - name: Commit version bump
+        if: github.event.inputs.bump != 'false'
+        run: |
+          if ! git diff --quiet src/lib/pwaVersion.ts; then
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/lib/pwaVersion.ts
+            git commit -m "chore(release): bump APP_VERSION [skip ci]"
+            git push origin HEAD:${{ github.event.release.target_commitish || github.ref_name }}
+          else
+            echo "Nenhuma alteração de versão para commitar."
+          fi
+
+      - name: Summary
+        run: |
+          echo "### ✅ OTA publicado" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Canal: \`${{ github.event.inputs.channel || 'production' }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Trigger: \`${{ github.event_name }}\`" >> "$GITHUB_STEP_SUMMARY"
