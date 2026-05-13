@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "App icons are publicly readable" ON storage.objects;

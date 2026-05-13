@@ -1,0 +1,280 @@
+/* ============================================================================
+   DENSITY TOKENS — Single source of truth for sizes, paddings & typography
+   - Todas as alturas, paddings e tamanhos tipográficos vêm DAQUI.
+   - Cada token muda automaticamente por breakpoint (xs / sm / md / lg).
+   - Componentes referenciam estas vars em vez de classes utilitárias soltas.
+   - Overrides locais via .density-compact / .density-comfy.
+   - Carregado APÓS o Tailwind no index.css, então não usa @layer
+     (variáveis em :root e classes utilitárias no escopo global).
+============================================================================ */
+
+:root {
+  /* TYPOGRAPHY SCALE (mobile-first) */
+  --fs-xs:   0.6875rem;
+  --fs-sm:   0.8125rem;
+  --fs-base: 0.9375rem;
+  --fs-lg:   1.0625rem;
+  --fs-xl:   1.1875rem;
+  --fs-2xl:  1.375rem;
+  --fs-3xl:  1.625rem;
+  --fs-4xl:  1.875rem;
+  --fs-5xl:  2.375rem;
+
+  --lh-xs: 1.35;
+  --lh-sm: 1.35;
+  --lh-base: 1.4;
+  --lh-lg: 1.25;
+  --lh-xl: 1.2;
+  --lh-2xl: 1.15;
+  --lh-3xl: 1.1;
+  --lh-4xl: 1.05;
+  --lh-5xl: 1.0;
+
+  --tr-tight: -0.024em;
+  --tr-tighter: -0.03em;
+  --tr-snug: -0.012em;
+  --tr-normal: 0;
+
+  /* CONTROL HEIGHTS (Button / Input / etc) */
+  --h-xs: 1.75rem;
+  --h-sm: 2rem;
+  --h-md: 2.25rem;
+  --h-lg: 2.5rem;
+  --h-xl: 2.75rem;
+
+  /* PADDINGS */
+  --pad-x-xs: 0.5rem;
+  --pad-x-sm: 0.625rem;
+  --pad-x-md: 0.875rem;
+  --pad-x-lg: 1.25rem;
+  --pad-x-xl: 1.5rem;
+
+  --pad-y-xs: 0.25rem;
+  --pad-y-sm: 0.375rem;
+  --pad-y-md: 0.5rem;
+  --pad-y-lg: 0.75rem;
+  --pad-y-xl: 1rem;
+
+  /* CARD */
+  --card-pad: 1rem;
+  --card-gap: 0.625rem;
+
+  /* GAPS / RHYTHM */
+  --gap-xs: 0.25rem;
+  --gap-sm: 0.375rem;
+  --gap-md: 0.625rem;
+  --gap-lg: 1rem;
+  --gap-xl: 1.5rem;
+
+  --section-py: 0.625rem;
+  --content-gap: 0.625rem;
+
+  /* RADIUS */
+  --r-sm: 0.5rem;
+  --r-md: 0.625rem;
+  --r-lg: 0.75rem;
+  --r-xl: 1rem;
+
+  /* ─── METRIC / SCORE SCALE (números, placares, odds, KPIs) ─────────
+     Escala dedicada para métricas em cards/telas de jogos.
+     Mobile-first; cada breakpoint sobe um degrau controlado.
+     Use as classes utilitárias .metric-xs..xl ou as vars diretamente. */
+  --metric-xs:  0.75rem;   /* legenda numérica auxiliar */
+  --metric-sm:  0.875rem;  /* odds inline, % menores    */
+  --metric-md:  1.0625rem; /* KPI cards padrão           */
+  --metric-lg:  1.375rem;  /* placar de card                */
+  --metric-xl:  1.875rem;  /* placar destaque / hero        */
+  --metric-2xl: 2.25rem;   /* hero scoreboard               */
+
+  --metric-lh-tight: 1.0;
+  --metric-lh-snug:  1.1;
+  --metric-tr:       -0.018em;
+
+  /* ─── MATCH / CARD TYPOGRAPHY (times, labels, ligas) ────────────── */
+  --team-name:  0.9375rem;   /* nome do time em card                  */
+  --team-name-lh: 1.2;
+  --league-label: 0.6875rem; /* nome da liga / chip                   */
+  --card-stat-value: 1.0625rem;
+  --card-stat-label: 0.6875rem;
+}
+
+/* xs: 380px */
+@media (min-width: 380px) {
+  :root {
+    --section-py: 0.75rem;
+    --content-gap: 0.75rem;
+
+    --metric-md: 1.125rem;
+    --metric-lg: 1.5rem;
+    --metric-xl: 2rem;
+
+    --team-name: 0.9375rem;
+    --card-stat-value: 1.125rem;
+  }
+}
+
+/* sm: 640px */
+@media (min-width: 640px) {
+  :root {
+    --fs-lg: 1.125rem;
+    --fs-xl: 1.25rem;
+    --fs-2xl: 1.5rem;
+    --fs-3xl: 1.75rem;
+
+    --h-sm: 2.125rem;
+    --h-md: 2.375rem;
+    --h-lg: 2.625rem;
+    --h-xl: 2.875rem;
+
+    --card-pad: 1.125rem;
+    --section-py: 1rem;
+    --content-gap: 1rem;
+
+    --metric-sm: 0.9375rem;
+    --metric-md: 1.1875rem;
+    --metric-lg: 1.625rem;
+    --metric-xl: 2.125rem;
+    --metric-2xl: 2.5rem;
+
+    --team-name: 1rem;
+    --league-label: 0.75rem;
+    --card-stat-value: 1.1875rem;
+    --card-stat-label: 0.75rem;
+  }
+}
+
+/* md: 768px */
+@media (min-width: 768px) {
+  :root {
+    --fs-base: 1rem;
+    --fs-lg: 1.1875rem;
+    --fs-xl: 1.375rem;
+    --fs-2xl: 1.625rem;
+    --fs-3xl: 2rem;
+    --fs-4xl: 2.25rem;
+
+    --pad-x-md: 1rem;
+    --pad-x-lg: 1.5rem;
+    --pad-y-lg: 0.875rem;
+
+    --card-pad: 1.25rem;
+    --section-py: 1.5rem;
+    --content-gap: 1.25rem;
+
+    --metric-md: 1.25rem;
+    --metric-lg: 1.75rem;
+    --metric-xl: 2.375rem;
+    --metric-2xl: 2.875rem;
+
+    --team-name: 1.0625rem;
+    --card-stat-value: 1.25rem;
+  }
+}
+
+/* lg: 1024px */
+@media (min-width: 1024px) {
+  :root {
+    --fs-3xl: 2.125rem;
+    --fs-4xl: 2.5rem;
+    --fs-5xl: 3rem;
+
+    --section-py: 2rem;
+    --content-gap: 1.5rem;
+
+    --metric-md: 1.3125rem;
+    --metric-lg: 1.875rem;
+    --metric-xl: 2.5rem;
+    --metric-2xl: 3.125rem;
+
+    --team-name: 1.125rem;
+    --card-stat-value: 1.3125rem;
+  }
+}
+
+/* DENSITY VARIANTS — local overrides */
+.density-compact {
+  --card-pad: 0.75rem;
+  --content-gap: 0.5rem;
+  --pad-y-md: 0.375rem;
+  --pad-y-lg: 0.5rem;
+  --h-md: 2rem;
+  --h-lg: 2.25rem;
+}
+
+.density-comfy {
+  --card-pad: 1.5rem;
+  --content-gap: 1.25rem;
+  --pad-y-md: 0.75rem;
+  --pad-y-lg: 1rem;
+  --h-md: 2.5rem;
+  --h-lg: 2.875rem;
+}
+
+/* UTILITY CLASSES powered by tokens */
+.section-gap   { padding-top: var(--section-py); padding-bottom: var(--section-py); }
+.content-gap   > * + * { margin-top: var(--content-gap); }
+
+.pad-card      { padding: var(--card-pad); }
+.pad-card-x    { padding-left: var(--card-pad); padding-right: var(--card-pad); }
+.pad-card-y    { padding-top: var(--card-pad); padding-bottom: var(--card-pad); }
+
+.h-control-sm  { height: var(--h-sm); }
+.h-control-md  { height: var(--h-md); }
+.h-control-lg  { height: var(--h-lg); }
+.h-control-xl  { height: var(--h-xl); }
+
+.text-token-xs   { font-size: var(--fs-xs);   line-height: var(--lh-xs); }
+.text-token-sm   { font-size: var(--fs-sm);   line-height: var(--lh-sm); }
+.text-token-base { font-size: var(--fs-base); line-height: var(--lh-base); }
+.text-token-lg   { font-size: var(--fs-lg);   line-height: var(--lh-lg);   letter-spacing: var(--tr-tight); }
+.text-token-xl   { font-size: var(--fs-xl);   line-height: var(--lh-xl);   letter-spacing: var(--tr-tight); }
+.text-token-2xl  { font-size: var(--fs-2xl);  line-height: var(--lh-2xl);  letter-spacing: var(--tr-tight); }
+.text-token-3xl  { font-size: var(--fs-3xl);  line-height: var(--lh-3xl);  letter-spacing: var(--tr-tighter); }
+
+/* ─── METRIC UTILITIES — números responsivos ──────────────────────── */
+.metric-xs,
+.metric-sm,
+.metric-md,
+.metric-lg,
+.metric-xl,
+.metric-2xl {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: 'tnum', 'zero', 'ss01';
+  letter-spacing: var(--metric-tr);
+  line-height: var(--metric-lh-snug);
+}
+.metric-xs  { font-size: var(--metric-xs); }
+.metric-sm  { font-size: var(--metric-sm); }
+.metric-md  { font-size: var(--metric-md); }
+.metric-lg  { font-size: var(--metric-lg); line-height: var(--metric-lh-tight); }
+.metric-xl  { font-size: var(--metric-xl); line-height: var(--metric-lh-tight); }
+.metric-2xl { font-size: var(--metric-2xl); line-height: var(--metric-lh-tight); }
+
+/* ─── MATCH CARD UTILITIES ────────────────────────────────────────── */
+.team-name {
+  font-size: var(--team-name);
+  line-height: var(--team-name-lh);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+.league-label {
+  font-size: var(--league-label);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.card-stat-value {
+  font-size: var(--card-stat-value);
+  line-height: 1.1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums slashed-zero;
+  letter-spacing: -0.012em;
+}
+.card-stat-label {
+  font-size: var(--card-stat-label);
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: hsl(var(--muted-foreground));
+}
